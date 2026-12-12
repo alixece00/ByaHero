@@ -1,0 +1,69 @@
+
+@ByaHero.WebAPI_HostAddress = https://localhost:7019
+
+### TEST 1: Decode signage
+
+POST {{ByaHero.WebAPI_HostAddress}}/api/Signage/decode
+Content-Type: application/json
+
+{
+    "signageText": "LAWTON"
+}
+
+###
+
+### TEST 2: Compatible destination
+
+POST {{ByaHero.WebAPI_HostAddress}}/api/Signage/check-compatibility
+Content-Type: application/json
+
+{
+    "signageText": "LAWTON",
+    "destinationText": "BINONDO CHURCH"
+}
+
+###
+
+### TEST 3: Incompatible destination
+
+POST {{ByaHero.WebAPI_HostAddress}}/api/Signage/check-compatibility
+Content-Type: application/json
+
+{
+    "signageText": "LAWTON",
+    "destinationText": "TONDO"
+}
+
+###
+
+### TEST 4: Unknown signage
+
+POST {{ByaHero.WebAPI_HostAddress}}/api/Signage/decode
+Content-Type: application/json
+
+{
+    "signageText": "UNKNOWN ROUTE"
+}
+
+###
+
+### TEST 5: Empty signage
+
+POST {{ByaHero.WebAPI_HostAddress}}/api/Signage/decode
+Content-Type: application/json
+
+{
+    "signageText": ""
+}
+
+###
+
+### TEST 6: Empty destination
+
+POST {{ByaHero.WebAPI_HostAddress}}/api/Signage/check-compatibility
+Content-Type: application/json
+
+{
+    "signageText": "LAWTON",
+    "destinationText": ""
+}
