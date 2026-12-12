@@ -1,0 +1,19 @@
+﻿USE [ByaHero_DummyData]
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Route_Shapes](
+	[Shape_ID] [nvarchar](10) NOT NULL,
+	[Sequence] [int] NOT NULL,
+	[Latitude] [decimal](10, 7) NOT NULL,
+	[Longitude] [decimal](10, 7) NOT NULL,
+ CONSTRAINT [PK_Route_Shapes] PRIMARY KEY CLUSTERED 
+(
+	[Shape_ID] ASC,
+	[Sequence] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
