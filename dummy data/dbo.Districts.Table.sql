@@ -1,6 +1,6 @@
 ﻿USE [ByaHero_DummyData]
 GO
-/****** Object:  Table [dbo].[Districts]    Script Date: 12/12/2026 5:44:11 pm ******/
+
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
