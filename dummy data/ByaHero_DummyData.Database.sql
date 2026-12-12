@@ -1,6 +1,6 @@
 ﻿USE [master]
 GO
-/****** Object:  Database [ByaHero_DummyData]    Script Date: 12/12/2026 5:44:10 pm ******/
+
 CREATE DATABASE [ByaHero_DummyData]
  CONTAINMENT = NONE
  ON  PRIMARY 
