@@ -1,5 +1,4 @@
-﻿
-using ByaHero.WebAPI.Models;
+﻿using ByaHero.WebAPI.Models;
 using Microsoft.AspNetCore.Components;
 
 namespace ByaHero.WebAPI.DTOs
