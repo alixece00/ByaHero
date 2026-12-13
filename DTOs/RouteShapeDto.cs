@@ -1,5 +1,4 @@
-﻿
-namespace ByaHero.WebAPI.DTOs
+﻿namespace ByaHero.WebAPI.DTOs
 {
     public class RouteShapeDto
     {
