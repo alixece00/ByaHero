@@ -1,4 +1,3 @@
-﻿
 namespace ByaHero.WebAPI.DTOs
 {
     public class PlaceDto
