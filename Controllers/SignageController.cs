@@ -17,21 +17,17 @@ namespace ByaHero.WebAPI.Controllers
 
         // Decode signage and display matching routes
         [HttpPost("decode")]
-        public async Task<ActionResult<SignageResponseDto>> DecodeSignage(
-            [FromBody] SignageRequestDto request)
+        public async Task<ActionResult<SignageResponseDto>> DecodeSignage([FromBody] SignageRequestDto request)
         {
             var result = await _signageService.DecodeSignageAsync(request);
-
             return Ok(result);
         }
 
         // Check whether a route passes the destination
         [HttpPost("check-compatibility")]
-        public async Task<ActionResult<RouteCompatibilityDto>> CheckRouteCompatibility(
-            [FromBody] SignageRequestDto request)
+        public async Task<ActionResult<RouteCompatibilityDto>> CheckRouteCompatibility([FromBody] SignageRequestDto request)
         {
             var result = await _signageService.CheckRouteCompatibilityAsync(request);
-
             return Ok(result);
         }
     }
