@@ -1,16 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using ByaHero.WebAPI.Models;
+﻿using ByaHero.WebAPI.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace ByaHero.WebAPI.Data;
 
 public partial class ByaHeroDbContext : DbContext
 {
-    public ByaHeroDbContext(DbContextOptions<ByaHeroDbContext> options)
-        : base(options)
-    {
-    }
+    public ByaHeroDbContext(DbContextOptions<ByaHeroDbContext> options) : base(options) { }
 
     public virtual DbSet<DatasetMetadata> DatasetMetadata { get; set; }
 
