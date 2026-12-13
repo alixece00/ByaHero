@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using ByaHero.WebAPI.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,9 +19,6 @@ namespace ByaHero.WebAPI.Controllers
         {
             var routes = await _context.Routes.ToListAsync();
             return Ok(routes);
-        }
-             
-           
+        }        
     }
-
 }
