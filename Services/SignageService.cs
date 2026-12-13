@@ -1,5 +1,4 @@
-﻿
-using ByaHero.WebAPI.DTOs;
+﻿using ByaHero.WebAPI.DTOs;
 using ByaHero.WebAPI.Data;
 using Microsoft.EntityFrameworkCore;
 
