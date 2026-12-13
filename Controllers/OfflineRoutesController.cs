@@ -1,5 +1,4 @@
-﻿
-using ByaHero.WebAPI.DTOs;
+﻿using ByaHero.WebAPI.DTOs;
 using ByaHero.WebAPI.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,8 +10,7 @@ namespace ByaHero.WebAPI.Controllers
     {
         private readonly IOfflineRouteService _offlineRouteService;
 
-        public OfflineRoutesController(
-            IOfflineRouteService offlineRouteService)
+        public OfflineRoutesController(IOfflineRouteService offlineRouteService)
         {
             _offlineRouteService = offlineRouteService;
         }
@@ -22,7 +20,6 @@ namespace ByaHero.WebAPI.Controllers
         public async Task<ActionResult<DatasetVersionDto>> GetDatasetVersion()
         {
             var result = await _offlineRouteService.GetDatasetVersionAsync();
-
             return Ok(result);
         }
 
@@ -31,7 +28,6 @@ namespace ByaHero.WebAPI.Controllers
         public async Task<ActionResult<OfflineRouteDatasetDto>> DownloadDataset()
         {
             var result = await _offlineRouteService.GetOfflineRouteDatasetAsync();
-
             return Ok(result);
         }
     }
