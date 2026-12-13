@@ -1,6 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-
 namespace ByaHero.WebAPI.Models;
 
 public partial class TripStop
