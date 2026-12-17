@@ -1,5 +1,5 @@
 ﻿using ByaHero.Models;
-using ByaHero.WebAPI.Data;
+using ByaHero.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
