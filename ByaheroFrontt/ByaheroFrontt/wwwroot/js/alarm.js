@@ -17,6 +17,21 @@
         if (banner) banner.classList.add("d-none");
     }
 
+    // Show the empty state when the last saved route is deleted
+    function refreshSavedRoutes() {
+        const section = document.getElementById("routesSection");
+        if (!section) return; // not on the Saved Routes page
+
+        const count = document.querySelectorAll(".route-col").length;
+        document.getElementById("savedCount").textContent = count;
+
+        const isEmpty = count === 0;
+        section.classList.toggle("d-none", isEmpty);
+        document.getElementById("emptyState").classList.toggle("d-none", !isEmpty);
+        document.getElementById("subEmpty").classList.toggle("d-none", !isEmpty);
+        document.getElementById("subFilled").classList.toggle("d-none", isEmpty);
+    }
+
     // ---- Delete buttons (works for cards added later too) ----
     document.addEventListener("click", e => {
         const btn = e.target.closest(".btn-delete");
@@ -25,6 +40,7 @@
         if (!card || !confirm("Delete this item?")) return;
         if (card.id === "activeAlert") stopAlarm();
         card.remove();
+        refreshSavedRoutes();
     });
 
     // Everything below only exists on the Drop-Off Alarm page

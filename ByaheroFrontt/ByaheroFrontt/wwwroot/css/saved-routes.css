@@ -41,3 +41,23 @@
     padding: 3px 10px;
     border-radius: 10px;
 }
+
+.empty-state {
+    text-align: center;
+    padding: 70px 20px;
+}
+.empty-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    border-radius: 12px;
+    background: #e6efff;
+    color: #1f4fbf;
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+}
+.empty-title { font-weight: 800; color: #14284b; }
+.empty-text { color: #55627a; font-size: .85rem; margin-bottom: 16px; }
+.btn-light-blue { background: #e6efff; color: #1f4fbf; border: 0; }
+.btn-light-blue:hover { background: #d5e3ff; color: #1f4fbf; }
