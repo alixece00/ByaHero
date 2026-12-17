@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="byahero_blue">#1858B8</color>
+    <color name="byahero_sky">#72A8E8</color>
+    <color name="byahero_bright_blue">#1E78E6</color>
+    <color name="byahero_yellow">#F7C600</color>
+    <color name="byahero_bg">#EEF5FC</color>
+    <color name="white">#FFFFFF</color>
+    <color name="text_dark">#1A233A</color>
+    <color name="text_muted">#64748B</color>
+</resources>

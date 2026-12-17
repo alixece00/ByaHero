@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/byahero_sky"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <!-- Route Title (+ hidden fare/time, kept for Java) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_item_route_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Cubao to Quiapo"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_item_fare_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="20 min • ₱15.00"
+                android:textColor="@color/byahero_blue"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Signboard Pill -->
+        <TextView
+            android:id="@+id/tv_item_signboard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_yellow_pill"
+            android:paddingHorizontal="9dp"
+            android:paddingVertical="2dp"
+            android:text="QUIAPO"
+            android:textColor="@color/text_dark"
+            android:textSize="9sp"
+            android:textStyle="bold" />
+
+        <!-- Location line -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:contentDescription="Location"
+                android:src="@drawable/ic_pin_outline" />
+
+            <TextView
+                android:id="@+id/tv_item_corridor"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:text="Quiapo Church"
+                android:textColor="@color/text_dark"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Action Buttons Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_item_open_plan"
+                android:layout_width="0dp"
+                android:layout_height="30dp"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:backgroundTint="#EAF2FC"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:padding="0dp"
+                android:text="View"
+                android:textAllCaps="false"
+                android:textColor="@color/byahero_blue"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                app:cornerRadius="8dp"
+                app:icon="@drawable/ic_eye"
+                app:iconGravity="textStart"
+                app:iconPadding="5dp"
+                app:iconSize="13dp"
+                app:iconTint="@color/byahero_blue" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_item_start_alarm"
+                android:layout_width="0dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:backgroundTint="#FEF3C7"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:padding="0dp"
+                android:text="Set Alarm"
+                android:textAllCaps="false"
+                android:textColor="@color/byahero_blue"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                app:cornerRadius="8dp"
+                app:icon="@drawable/ic_bell_outline"
+                app:iconGravity="textStart"
+                app:iconPadding="5dp"
+                app:iconSize="13dp"
+                app:iconTint="@color/byahero_blue" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_item_delete"
+                android:layout_width="0dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1"
+                android:backgroundTint="#EEF2F8"
+                android:contentDescription="Remove route"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:padding="0dp"
+                android:text="Delete"
+                android:textAllCaps="false"
+                android:textColor="#B4233C"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                app:cornerRadius="8dp"
+                app:icon="@drawable/ic_trash"
+                app:iconGravity="textStart"
+                app:iconPadding="5dp"
+                app:iconSize="13dp"
+                app:iconTint="#B4233C" />
+        </LinearLayout>
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
