@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using ByaheroFrontt.Models;
+using Byahero.Models;
 
-namespace ByaheroFrontt.Controllers;
+namespace Byahero.Controllers;
 
 public class AlarmController : Controller
 {

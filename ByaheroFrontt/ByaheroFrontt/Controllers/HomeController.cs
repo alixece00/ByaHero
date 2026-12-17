@@ -1,8 +1,8 @@
-using ByaheroFrontt.Models;
+using Byahero.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
-namespace ByaheroFrontt.Controllers
+namespace Byahero.Controllers
 {
     public class HomeController : Controller
     {
