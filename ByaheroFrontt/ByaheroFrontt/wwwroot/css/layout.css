@@ -1,0 +1,163 @@
+﻿html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 0; /* overrides the default template's footer spacing */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    background: #f4f7fd;
+}
+
+.main-content {
+    flex: 1;
+}
+
+.byahero-nav {
+    background: #fff;
+    padding: 10px 0;
+}
+
+.byahero-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: #1a56b8;
+}
+
+    .byahero-brand:hover {
+        color: #14428f;
+    }
+
+.brand-logo {
+    height: 32px; 
+    width: auto;
+    display: block;
+}
+
+.nav-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    color: #3d4a63;
+    font-size: .8rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .nav-pill:hover {
+        background: #eef3ff;
+        color: #1a56b8;
+    }
+
+    .nav-pill.active {
+        background: #e6efff;
+        border-color: #cfdcff;
+        color: #14284b;
+        font-weight: 700;
+    }
+
+.nav-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    font-size: .75rem;
+}
+
+.icon-blue {
+    background: #e1ebff;
+    color: #1a56b8;
+}
+
+.icon-orange {
+    background: #ffe9dc;
+    color: #e0602d;
+}
+
+.icon-yellow {
+    background: #fff0b8;
+    color: #b8860b;
+}
+
+.nav-pill.active .icon-yellow {
+    background: #ffd43b;
+    color: #14284b;
+}
+
+.tricolor {
+    display: flex;
+    height: 3px;
+}
+
+    .tricolor .c-blue {
+        flex: 76;
+        background: #1a56b8;
+    }
+
+    .tricolor .c-yellow {
+        flex: 16;
+        background: #ffd43b;
+    }
+
+    .tricolor .c-red {
+        flex: 8;
+        background: #d33b3b;
+    }
+
+.byahero-footer {
+    display: flex;
+    height: 40px;
+    margin-top: 40px;
+}
+
+.footer-blue {
+    flex: 66;
+    background: #1a56b8;
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-left: 24px;
+}
+
+.footer-yellow {
+    flex: 19;
+    background: #ffd43b;
+}
+
+.footer-red {
+    flex: 15;
+    background: #d33b3b;
+}
+
+@media (max-width: 991px) {
+    .nav-pill {
+        padding: 8px 10px;
+    }
+
+    .navbar-nav {
+        margin-top: 10px;
+    }
+}
+.byahero-brand {
+    gap: 2px;
+}
+
+.brand-text {
+    font-weight: 800;
+    font-size: 1.45rem;
+    color: #1a56b8;
+    letter-spacing: -0.02em;
+}
