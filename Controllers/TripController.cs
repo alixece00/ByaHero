@@ -1,28 +1,56 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using ByaHero.DTOs;
+using ByaHero.Models;
+using ByaHero.Services;
+using Microsoft.AspNetCore.Mvc;
 
 namespace ByaHero.Controllers
 {
     public class TripController : Controller
     {
-        [HttpGet]
-        public IActionResult Index(string? from, string? to, bool submitted = false)
+        private readonly INavigationService _navigationService;
+
+        public TripController(INavigationService navigationService)
         {
-            if (!submitted && from == null && to == null)
+            _navigationService = navigationService;
+        }
+
+        [HttpGet]
+        public IActionResult Index()
+        {
+            return View("~/Views/Trip/Index.cshtml",
+                new NavigationViewModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> FindRoutes(NavigationViewModel model)
+        {
+            if (!ModelState.IsValid)
             {
-                from = "My Location";
-                to = "Sta. Mesa";
+                return View("~/Views/Trip/Index.cshtml", model);
             }
 
-            ViewBag.From = from ?? "";
-            ViewBag.To = to ?? "";
-            ViewBag.MissingFrom = submitted && string.IsNullOrWhiteSpace(from);
-            ViewBag.MissingTo = submitted && string.IsNullOrWhiteSpace(to);
-            ViewBag.SameLocation = !string.IsNullOrWhiteSpace(from) &&
-                                   !string.IsNullOrWhiteSpace(to) &&
-                                   from.Trim().Equals(to.Trim(), StringComparison.OrdinalIgnoreCase);
+            try
+            {
+                var request = new NavigationRequestDto
+                {
+                    Origin = model.Origin,
+                    Destination = model.Destination
+                };
 
-            ViewBag.ShowResults = !ViewBag.MissingFrom && !ViewBag.MissingTo && !ViewBag.SameLocation;
-            return View();
+                var result = await _navigationService.FindRoutesAsync(request);
+
+                model.IsFound = result.IsFound;
+                model.Message = result.Message;
+                model.Routes = result.Routes;
+            }
+            catch (ArgumentException ex)
+            {
+                model.IsFound = false;
+                model.Message = ex.Message;
+            }
+
+            return View("~/Views/Trip/Index.cshtml", model);
         }
     }
 }
