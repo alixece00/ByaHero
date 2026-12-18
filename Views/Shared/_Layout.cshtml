@@ -35,8 +35,9 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link bh-nav-link @(ctrl == "Signboard" ? "active" : "")"
-                           asp-controller="Signboard" asp-action="Index">
+                        <a class="nav-link bh-nav-link @(ctrl == "Signage" ? "active" : "")"
+                           asp-controller="Signage"
+                           asp-action="Index">
                             <img src="~/images/icons/decoder-nav.png" asp-append-version="true" alt="" class="bh-nav-icon" /> Decoder
                         </a>
                     </li>
@@ -48,7 +49,7 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link bh-nav-link @(ctrl == "Alarm" ? "active" : "")"
-                           asp-controller="Alarm" asp-action="Index">
+                           asp-controller="Notification" asp-action="Index">
                             <img src="~/images/icons/alarm-nav.png" asp-append-version="true" alt="" class="bh-nav-icon" /> Alarm
                         </a>
                     </li>
