@@ -1,35 +1,36 @@
-﻿@model List<Byahero.Models.RecentItem>
 @{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
-<link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+}
 
 <div class="page-wrap">
 
-    <!-- Hero -->
     <section class="hero">
         <div class="hero-content">
             <span class="hero-badge">MANILA CITY · TRAVEL ROUTES</span>
             <h1 class="hero-title"><span class="hl">Kabyahe,</span> saan ka papunta?</h1>
             <p class="hero-sub">Find your route, check your stop, and know when to get off.</p>
 
-            <form class="hero-search" asp-controller="PlanTrip" asp-action="Index" method="get">
+            <form class="hero-search" asp-controller="Trip" asp-action="Index" method="get">
+                <input type="hidden" name="submitted" value="true" />
+                <input type="hidden" name="from" value="My Location" />
                 <i class="bi bi-search"></i>
-                <input type="text" name="destination" placeholder="Search a destination..." aria-label="Search a destination" />
+                <input type="text" name="to" data-bh-suggest placeholder="Search a destination..." aria-label="Search a destination" required />
                 <button type="submit" class="btn-search">Search <i class="bi bi-arrow-right"></i></button>
             </form>
         </div>
-        <img src="~/images/hero-jeepney.png" alt="" class="hero-img" />
+        <img src="~/images/hero-jeepney.png" asp-append-version="true" alt="" class="hero-img" />
         <div class="hero-strip"><span></span><span></span><span></span></div>
     </section>
 
-    <!-- Quick access -->
     <h2 class="section-title">Quick access</h2>
     <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3">
-            <a class="quick-card qc-blue" asp-controller="Decoder" asp-action="Index">
+            <a class="quick-card qc-blue" asp-controller="Signboard" asp-action="Index">
                 <div class="qc-top">
-                    <span class="qc-icon"><i class="bi bi-signpost-split-fill"></i></span>
+                    <span class="qc-icon"><img src="~/images/icons/signboard_decoder_icon.png" asp-append-version="true" alt="" class="bh-feature-icon" /></span>
                     <span class="qc-arrow"><i class="bi bi-arrow-right"></i></span>
                 </div>
                 <h3>Signboard Decoder</h3>
@@ -37,9 +38,9 @@
             </a>
         </div>
         <div class="col-6 col-lg-3">
-            <a class="quick-card qc-orange" asp-controller="PlanTrip" asp-action="Index">
+            <a class="quick-card qc-orange" asp-controller="Trip" asp-action="Index">
                 <div class="qc-top">
-                    <span class="qc-icon"><i class="bi bi-geo-alt-fill"></i></span>
+                    <span class="qc-icon"><img src="~/images/icons/plan_trip_icon.png" asp-append-version="true" alt="" class="bh-feature-icon" /></span>
                     <span class="qc-arrow"><i class="bi bi-arrow-right"></i></span>
                 </div>
                 <h3>Plan a Trip</h3>
@@ -49,7 +50,7 @@
         <div class="col-6 col-lg-3">
             <a class="quick-card qc-yellow" asp-controller="Alarm" asp-action="Index">
                 <div class="qc-top">
-                    <span class="qc-icon"><i class="bi bi-bell-fill"></i></span>
+                    <span class="qc-icon"><img src="~/images/icons/alarm_icon.png" asp-append-version="true" alt="" class="bh-feature-icon" /></span>
                     <span class="qc-arrow"><i class="bi bi-arrow-right"></i></span>
                 </div>
                 <h3>Drop-Off Alarm</h3>
@@ -59,7 +60,7 @@
         <div class="col-6 col-lg-3">
             <a class="quick-card qc-purple" asp-controller="SavedRoutes" asp-action="Index">
                 <div class="qc-top">
-                    <span class="qc-icon"><i class="bi bi-download"></i></span>
+                    <span class="qc-icon"><img src="~/images/icons/saved_routes_icon.png" asp-append-version="true" alt="" class="bh-feature-icon" /></span>
                     <span class="qc-arrow"><i class="bi bi-arrow-right"></i></span>
                 </div>
                 <h3>Saved Routes</h3>
@@ -68,25 +69,14 @@
         </div>
     </div>
 
-    <!-- Recent Byahe (hidden when there is nothing yet) -->
-    @if (Model.Count > 0)
-    {
-        <hr class="divider" />
-        <h2 class="section-title">Recent Byahe</h2>
-        <div class="row g-3">
-            @foreach (var item in Model)
-            {
-                <div class="col-md-6">
-                    <a class="recent-item" asp-controller="@item.Controller" asp-action="Index">
-                        <span class="recent-icon"><i class="bi @item.Icon"></i></span>
-                        <span class="recent-text">
-                            <small>@item.Type</small>
-                            <strong>@item.Name</strong>
-                        </span>
-                        <i class="bi bi-chevron-right recent-chevron"></i>
-                    </a>
-                </div>
-            }
-        </div>
-    }
+    <hr class="divider" />
+    <h2 class="section-title">Recent Byahe</h2>
+    <div id="recentList" class="row g-3"></div>
+    <div id="recentEmpty" class="recent-empty">
+        <span class="recent-icon"><i class="bi bi-clock-history"></i></span>
+        <span class="recent-text">
+            <strong>No recent trips yet</strong>
+            <small>Trips you look up will appear here.</small>
+        </span>
+    </div>
 </div>
