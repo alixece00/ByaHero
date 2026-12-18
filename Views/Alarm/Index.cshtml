@@ -1,41 +1,133 @@
-﻿@model Byahero.Models.AlarmPageViewModel
+@model ByaHero.Models.AlarmViewModel
+
 @{
     ViewData["Title"] = "Drop-Off Alarm";
 }
+
 <link rel="stylesheet" href="~/css/alarm.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
 <div class="page-wrap">
-    <h1 class="page-title"><i class="bi bi-bell-fill text-warning"></i> Drop-Off Alarm</h1>
-    <p class="page-sub">Set an arrival reminder before you board and manage your saved alerts.</p>
+    <h1 class="page-title">
+        <i class="bi bi-bell-fill text-warning"></i> Drop-Off Alarm
+    </h1>
+
+    <p class="page-sub">
+        Set an arrival reminder before you board and manage your alerts.
+    </p>
 
     <div class="row g-4">
         <!-- Set an alarm -->
         <div class="col-lg-4">
             <div class="card-box">
                 <h5 class="card-heading">Set an alarm</h5>
-                <label class="small-label">Notify me when I'm near my stop:</label>
-                <input type="text" id="destinationInput" class="form-control mb-1" placeholder="e.g., Quiapo Church" />
-                <div class="text-danger small mb-2 d-none" id="destinationError">Please enter your stop first.</div>
 
-                <div class="tiny-caps mt-2">ALERT ME · DISTANCE RADIUS</div>
-                <div class="chips mb-3">
-                    <button type="button" class="chip" data-meters="200">200 m</button>
-                    <button type="button" class="chip active" data-meters="500">500 m</button>
-                    <button type="button" class="chip" data-meters="1000">1 km</button>
-                    <button type="button" class="chip" data-meters="2000">2 km</button>
-                </div>
+                <form asp-controller="Notification"
+                      asp-action="CheckGeofence"
+                      method="post"
+                      id="alarmForm">
 
-                <div class="form-check form-switch d-flex justify-content-between ps-0 mb-2">
-                    <label class="form-check-label" for="soundToggle"><i class="bi bi-volume-up"></i> Sound</label>
-                    <input class="form-check-input" type="checkbox" id="soundToggle" />
-                </div>
-                <div class="form-check form-switch d-flex justify-content-between ps-0 mb-3">
-                    <label class="form-check-label" for="vibrationToggle"><i class="bi bi-phone-vibrate"></i> Vibration</label>
-                    <input class="form-check-input" type="checkbox" id="vibrationToggle" checked />
-                </div>
+                    @Html.AntiForgeryToken()
 
-                <button type="button" id="turnOnBtn" class="btn btn-yellow w-100"><i class="bi bi-bell"></i> Turn on Alarm</button>
+                    <label for="destinationInput" class="small-label">
+                        Notify me when I'm near my stop:
+                    </label>
+
+                    <input type="text"
+                           id="destinationInput"
+                           name="Destination"
+                           value="@Model.Destination"
+                           class="form-control mb-1"
+                           placeholder="e.g., Quiapo Church" />
+
+                    <div class="text-danger small mb-2 d-none"
+                         id="destinationError">
+                        Please enter your stop first.
+                    </div>
+
+                    <div class="text-danger small mb-2">
+                        @Model.Message
+                    </div>
+
+                    <div class="tiny-caps mt-2">
+                        ALERT ME · DISTANCE RADIUS
+                    </div>
+
+                    <input type="hidden"
+                           id="radiusMeters"
+                           name="RadiusMeters"
+                           value="@Model.RadiusMeters" />
+
+                    <div class="chips mb-3">
+                        <button type="button" class="chip"
+                                data-meters="200">
+                            200 m
+                        </button>
+                        <button type="button" class="chip active"
+                                data-meters="500">
+                            500 m
+                        </button>
+                        <button type="button" class="chip"
+                                data-meters="1000">
+                            1 km
+                        </button>
+                        <button type="button" class="chip"
+                                data-meters="2000">
+                            2 km
+                        </button>
+                    </div>
+
+                    <input type="hidden"
+                           name="CurrentLatitude"
+                           id="currentLatitude" />
+
+                    <input type="hidden"
+                           name="CurrentLongitude"
+                           id="currentLongitude" />
+
+                    <input type="hidden"
+                           name="DestinationLatitude"
+                           id="destinationLatitude" />
+
+                    <input type="hidden"
+                           name="DestinationLongitude"
+                           id="destinationLongitude" />
+
+                    <input type="hidden"
+                           name="AverageSpeedKph"
+                           value="15" />
+
+                    <div class="form-check form-switch d-flex justify-content-between ps-0 mb-2">
+                        <label class="form-check-label" for="soundToggle">
+                            <i class="bi bi-volume-up"></i> Sound
+                        </label>
+                        <input class="form-check-input"
+                               type="checkbox"
+                               id="soundToggle"
+                               name="SoundEnabled"
+                               value="true"
+                               checked />
+                    </div>
+
+                    <div class="form-check form-switch d-flex justify-content-between ps-0 mb-3">
+                        <label class="form-check-label" for="vibrationToggle">
+                            <i class="bi bi-phone-vibrate"></i> Vibration
+                        </label>
+                        <input class="form-check-input"
+                               type="checkbox"
+                               id="vibrationToggle"
+                               name="VibrationEnabled"
+                               value="true"
+                               checked />
+                    </div>
+
+                    <button type="submit"
+                            id="turnOnBtn"
+                            class="btn btn-yellow w-100">
+                        <i class="bi bi-bell"></i> Turn on Alarm
+                    </button>
+                </form>
             </div>
         </div>
 
@@ -44,47 +136,75 @@
             <div class="card-box">
                 <h5 class="card-heading">Your alerts</h5>
 
-                <!-- Active alarm card is inserted here by alarm.js -->
                 <div id="activeAlertHolder"></div>
 
-                @foreach (var a in Model.Alerts)
-                {
-                    <div class="alert-item">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div>
-                                <i class="bi bi-geo-alt"></i>
-                                <strong>@a.Title</strong>
-                                @if (!string.IsNullOrEmpty(a.Subtitle))
-                                {
-                                    <div class="text-muted small">@a.Subtitle</div>
-                                }
-                            </div>
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="form-check form-switch m-0">
-                                    <input class="form-check-input" type="checkbox" @(a.IsOn ? "checked" : "") />
-                                </div>
-                                <button type="button" class="btn btn-sm btn-delete"><i class="bi bi-trash"></i> Delete</button>
-                            </div>
-                        </div>
-                    </div>
-                }
+                <div id="noAlertsMessage" class="text-muted small">
+                    No active alarm yet. Set an alarm to get started.
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Ringing banner: hidden until the user is within the radius -->
+    <!-- Result returned by the backend -->
+    @if (Model.Result != null)
+    {
+        <div class="card-box mt-4">
+            <h5 class="card-heading">Alarm Check Result</h5>
+
+            <p>@Model.Result.Message</p>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="stat">
+                        <small>Distance to stop</small>
+                        <b>@Math.Round(Model.Result.DistanceMeters) m</b>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stat">
+                        <small>Estimated travel time</small>
+                        <b>@Math.Ceiling(Model.Result.EstimatedTravelMinutes) min</b>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stat">
+                        <small>Alert radius</small>
+                        <b>@Model.Result.RadiusMeters m</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Ringing banner -->
     <div class="ring-banner mt-4 d-none" id="ringBanner">
         <div class="d-flex align-items-center gap-3">
-            <div class="ring-icon"><i class="bi bi-bell"></i></div>
+            <div class="ring-icon">
+                <i class="bi bi-bell"></i>
+            </div>
+
             <div>
                 <strong>You're near your stop!</strong>
                 <div class="small text-muted" id="ringDetail"></div>
             </div>
         </div>
-        <div class="d-flex align-items-center gap-2">
+
+        <div class="d-flex align-items-center gap-2 mt-3">
             <span class="badge-ring">RINGING</span>
-            <button type="button" class="btn btn-sm btn-outline-secondary" id="snoozeBtn">Snooze</button>
-            <button type="button" class="btn btn-sm btn-yellow" id="dismissBtn">Dismiss / I'm Awake</button>
+
+            <button type="button"
+                    class="btn btn-sm btn-outline-secondary"
+                    id="snoozeBtn">
+                Snooze
+            </button>
+
+            <button type="button"
+                    class="btn btn-sm btn-yellow"
+                    id="dismissBtn">
+                Dismiss / I'm Awake
+            </button>
         </div>
     </div>
 </div>
@@ -93,27 +213,50 @@
 <template id="activeAlertTemplate">
     <div class="alert-item alert-active" id="activeAlert">
         <div class="d-flex justify-content-between align-items-center">
-            <div><i class="bi bi-geo-alt"></i> <strong class="js-title"></strong></div>
-            <div class="d-flex align-items-center gap-2">
-                <span class="badge-on">ALARM IS ON</span>
-                <div class="form-check form-switch m-0">
-                    <input class="form-check-input js-switch" type="checkbox" checked />
+            <div>
+                <i class="bi bi-geo-alt"></i>
+                <strong class="js-title"></strong>
+            </div>
+
+            <span class="badge-on">ALARM IS ON</span>
+        </div>
+
+        <div class="row g-2 my-2">
+            <div class="col-4">
+                <div class="stat">
+                    <small>Distance to your stop</small>
+                    <b class="js-distance">--</b>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="stat">
+                    <small>Arriving in</small>
+                    <b class="js-eta">--</b>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="stat">
+                    <small>Rings within</small>
+                    <b class="js-radius">--</b>
                 </div>
             </div>
         </div>
-        <div class="row g-2 my-2">
-            <div class="col-4"><div class="stat"><small>Distance to your stop</small><b class="js-distance"></b></div></div>
-            <div class="col-4"><div class="stat"><small>Arriving in</small><b class="js-eta"></b></div></div>
-            <div class="col-4"><div class="stat"><small>Rings within</small><b class="js-radius"></b></div></div>
-        </div>
+
         <div class="progress mb-1" style="height:6px;">
             <div class="progress-bar js-bar" style="width:0%"></div>
         </div>
+
         <div class="d-flex justify-content-between small text-muted mb-2">
-            <span>On the way via Quezon Boulevard</span><span class="js-percent">0% of trip</span>
+            <span>Monitoring your destination</span>
+            <span class="js-percent">0%</span>
         </div>
-        <button type="button" class="btn btn-sm btn-outline-secondary js-cancel">Cancel Alarm</button>
-        <button type="button" class="btn btn-sm btn-delete"><i class="bi bi-trash"></i> Delete</button>
+
+        <button type="button"
+                class="btn btn-sm btn-outline-secondary js-cancel">
+            Cancel Alarm
+        </button>
     </div>
 </template>
 
