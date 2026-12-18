@@ -1,0 +1,136 @@
+﻿@model ByaHero.Models.SignboardRoute
+@{
+    ViewData["Title"] = "Signboard Decoder";
+    string query = ViewBag.Query as string ?? Model.Signboard;
+    bool notFound = ViewBag.NotFound is bool nf && nf;
+    var quickChips = new[] { "QUIAPO", "CUBAO", "RECTO", "UNITED NATIONS" };
+}
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<div class="container py-4">
+    <div class="mb-4">
+        <div class="d-flex align-items-center gap-2">
+            <img src="~/images/icons/signboard_decoder_icon.png" asp-append-version="true" alt="" class="bh-title-icon" />
+            <h1 class="bh-page-title mb-0">Signboard Decoder</h1>
+        </div>
+        <p class="text-muted mt-1 mb-0">Read a jeepney signboard and preview its stops.</p>
+    </div>
+
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-5 d-flex flex-column gap-4">
+            <div class="bh-card p-4">
+                <div class="bh-eyebrow mb-2">Karatula sa Sasakyan</div>
+                <form asp-controller="Signboard" asp-action="Index" method="get" class="d-flex gap-2 mb-3">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                        <input type="text" name="query" value="@query"
+                               class="form-control @(notFound ? "is-invalid border-danger" : "")"
+                               placeholder="e.g. QUIAPO, CUBAO..." required />
+                    </div>
+                    <button type="submit" class="btn btn-primary px-4 fw-semibold">Search</button>
+                </form>
+
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var chip in quickChips)
+                    {
+                        var isActive = string.Equals(query, chip, StringComparison.OrdinalIgnoreCase);
+                        <a asp-controller="Signboard" asp-action="Index" asp-route-query="@chip"
+                           class="bh-chip @(isActive ? "active" : "")">@chip</a>
+                    }
+                </div>
+            </div>
+
+            @if (notFound)
+            {
+                <div class="bh-card p-4">
+                    <span class="bh-icon-box mb-3" style="background:#ffe4e6; color:#dc2626;">
+                        <i class="bi bi-question-lg"></i>
+                    </span>
+                    <h5 class="fw-bold mb-1">Signboard not found</h5>
+                    <p class="text-muted small mb-0">
+                        Check the spelling or select a signboard above. The map shows a sample route for <strong>@Model.Signboard</strong>.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="bh-card p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <div class="bh-eyebrow mb-1">Signboard Route</div>
+                            <h4 class="fw-bold mb-0">@Model.Origin &rarr; @Model.Destination</h4>
+                        </div>
+                        <span class="badge rounded-pill px-3 py-2"
+                              style="background:#eaf2ff; color:#1858b8;">Est. @Model.FareEstimate</span>
+                    </div>
+
+                    <div class="small fw-semibold text-muted mb-2">Major stops</div>
+                    <div class="bh-timeline mb-4">
+                        @for (int i = 0; i < Model.MajorStops.Count; i++)
+                        {
+                            var stop = Model.MajorStops[i];
+                            var dotClass = i == 0 ? "start" : (i == Model.MajorStops.Count - 1 ? "" : "mid");
+                            var role = i == 0 ? "Boarding area" : (i == Model.MajorStops.Count - 1 ? "Route end" : "Major stop");
+                            <div class="bh-timeline-item d-flex justify-content-between align-items-center">
+                                <span class="bh-dot @dotClass"></span>
+                                <span class="fw-semibold">@stop</span>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="text-muted small">@role</span>
+                                    <a asp-controller="Alarm" asp-action="Index" asp-route-destination="@stop"
+                                       class="btn btn-sm @(i == Model.MajorStops.Count - 1 ? "btn-warning" : "btn-light border")">
+                                        <i class="bi bi-bell"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a asp-controller="Signboard" asp-action="CheckStop"
+                           class="btn btn-primary fw-semibold flex-grow-1">
+                            Does it reach my stop?
+                        </a>
+                        <a asp-controller="SavedRoutes" asp-action="Index"
+                           class="btn btn-outline-primary fw-semibold">
+                            <i class="bi bi-bookmark"></i> Save route
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-lg-7">
+            <div class="bh-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-geo-alt text-primary me-1"></i> Route preview</h5>
+                    <span class="badge rounded-pill px-3 py-2" style="background:#eaf2ff; color:#1858b8;">Sample route</span>
+                </div>
+                <div id="routeMap"></div>
+                <div class="d-flex flex-wrap gap-3 mt-3 small text-muted align-items-center">
+                    <strong class="text-dark">Map key</strong>
+                    <span><span style="color:#1858b8; font-weight:900;">—</span> Route</span>
+                    <span><span style="color:#16a34a;">●</span> Boarding area</span>
+                    <span><span style="color:#eab308;">●</span> Major stop</span>
+                    <span><span style="color:#1858b8;">●</span> Route end</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const stops = [
+            { name: "@Model.Origin", lat: 14.6195, lng: 121.0511, color: "#16a34a" },
+            { name: "@(Model.MajorStops.Count > 1 ? Model.MajorStops[1] : "Recto")", lat: 14.6033, lng: 120.9896, color: "#eab308" },
+            { name: "@Model.Destination", lat: 14.5989, lng: 120.9838, color: "#1858b8" }
+        ];
+        const map = L.map('routeMap').setView([14.6085, 121.018], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(map);
+        const polyline = L.polyline(stops.map(s => [s.lat, s.lng]), { color: '#1858b8', weight: 5 }).addTo(map);
+        stops.forEach(s => L.circleMarker([s.lat, s.lng], { radius: 8, fillColor: s.color, color: '#fff', weight: 2, fillOpacity: 1 }).addTo(map).bindPopup(s.name));
+        map.fitBounds(polyline.getBounds(), { padding: [35, 35] });
+    </script>
+}

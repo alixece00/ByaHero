@@ -1,0 +1,101 @@
+﻿@{
+    ViewData["Title"] = "Stop Checker";
+    string stopName = ViewBag.StopName as string ?? "Pureza LRT Station";
+    string status = ViewBag.Status as string ?? "reached";
+    var suggested = new[] { "Pureza LRT Station", "Legarda", "Recto", "SM Sta. Mesa" };
+}
+
+<div class="container py-4">
+    <div class="mb-4">
+        <div class="d-flex align-items-center gap-2">
+            <img src="~/images/icons/signboard_decoder_icon.png" asp-append-version="true" alt="" class="bh-title-icon" />
+            <h1 class="bh-page-title mb-0">Stop Checker</h1>
+        </div>
+        <p class="text-muted mt-1 mb-0">Check if your active route reaches a landmark.</p>
+    </div>
+
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-5 d-flex flex-column gap-4">
+            <div class="bh-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="bh-eyebrow">Active Signboard</span>
+                    <span class="bh-signboard-tag">QUIAPO</span>
+                </div>
+                <h4 class="fw-bold mb-3">Cubao &rarr; Quiapo</h4>
+                <div class="d-flex gap-2">
+                    <span class="badge rounded-pill bg-primary-subtle text-primary">Jeepney</span>
+                    <span class="badge rounded-pill bg-success-subtle text-success">E-Jeep</span>
+                    <span class="badge rounded-pill bg-info-subtle text-info">Bus</span>
+                </div>
+            </div>
+
+            <div class="bh-card p-4">
+                <h5 class="fw-bold mb-1">Where are you getting off?</h5>
+                <div class="bh-eyebrow mb-2">Your stop / landmark</div>
+                <form asp-controller="Signboard" asp-action="CheckStop" method="get" class="d-flex gap-2 mb-3">
+                    <input type="text" name="stopName" value="@stopName"
+                           class="form-control @(status == "unknown" ? "border-danger" : "")"
+                           placeholder="Enter a stop or landmark" required />
+                    <button type="submit" class="btn btn-primary fw-semibold px-4">Search</button>
+                </form>
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var chip in suggested)
+                    {
+                        <a asp-controller="Signboard" asp-action="CheckStop" asp-route-stopName="@chip"
+                           class="bh-chip @(chip.Equals(stopName, StringComparison.OrdinalIgnoreCase) ? "active" : "")">@chip</a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="bh-card p-4">
+                @if (status == "reached")
+                {
+                    <div class="bh-status-banner mb-3 d-flex justify-content-between align-items-center" style="background:#ecfdf5; color:#065f46;">
+                        <span class="fw-bold"><i class="bi bi-check-circle-fill me-2"></i> Yes, it drops off at @stopName</span>
+                        <span class="badge bg-white text-success border">Jeepney &bull; E-Jeep</span>
+                    </div>
+                    <h4 class="fw-bold mb-1">Drops off at @stopName</h4>
+                    <p class="text-muted small mb-3">Located along Magsaysay Blvd. before Legarda &bull; Est. fare ₱13–₱15</p>
+                }
+                else if (status == "not_reached")
+                {
+                    <div class="bh-status-banner mb-3 d-flex justify-content-between align-items-center" style="background:#fef2f2; color:#991b1b;">
+                        <span class="fw-bold"><i class="bi bi-x-circle-fill me-2"></i> No, it does not reach your stop</span>
+                        <span class="badge bg-white text-danger border">Jeepney &bull; E-Jeep</span>
+                    </div>
+                    <h4 class="fw-bold mb-1">@stopName is not on this route</h4>
+                    <p class="text-muted small mb-3">The active Cubao &rarr; Quiapo route does not serve @stopName. Check another stop or plan a different route.</p>
+                }
+                else
+                {
+                    <div class="bh-status-banner mb-3 d-flex justify-content-between align-items-center" style="background:#fffbeb; color:#92400e;">
+                        <span class="fw-bold"><i class="bi bi-question-circle-fill me-2"></i> Stop not recognized / unknown stop</span>
+                        <span class="badge bg-white text-warning border">Jeepney &bull; E-Jeep</span>
+                    </div>
+                    <h4 class="fw-bold mb-1">We couldn't match that landmark</h4>
+                    <p class="text-muted small mb-3">Check the spelling or choose one of the suggested stops. This does not mean the route skips the stop.</p>
+                }
+
+                <div class="bh-timeline mb-4">
+                    <div class="bh-timeline-item d-flex justify-content-between"><span class="bh-dot start"></span><strong>Cubao</strong><span class="text-muted small">Boarding</span></div>
+                    <div class="bh-timeline-item d-flex justify-content-between px-2 rounded" style="@(status == "reached" ? "background:#fff7d6;" : "")"><span class="bh-dot mid"></span><strong>Pureza LRT Station</strong><span class="text-muted small">@(status == "reached" ? "Your Stop" : "")</span></div>
+                    <div class="bh-timeline-item d-flex justify-content-between"><span class="bh-dot"></span><strong>Quiapo Church</strong><span class="text-muted small">Route End</span></div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    @if (status == "reached")
+                    {
+                        <a asp-controller="Alarm" asp-action="Index" asp-route-destination="@stopName" class="btn btn-primary fw-semibold">
+                            <i class="bi bi-bell me-1"></i> Set Drop-Off Alarm
+                        </a>
+                    }
+                    <a asp-controller="Signboard" asp-action="CheckStop" class="btn btn-outline-primary fw-semibold">
+                        Check Another Stop
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
