@@ -1,4 +1,4 @@
-namespace Byahero.Models
+namespace ByaHero.Models
 {
     public class ErrorViewModel
     {
