@@ -4,9 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - ByaHero</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
 </head>
 <body class="d-flex flex-column min-vh-100">
     @{
@@ -22,40 +26,34 @@
                 <span>ByaHero</span>
             </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#bhNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#bhNav" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="bhNav">
                 <ul class="navbar-nav mx-auto gap-2">
                     <li class="nav-item">
-                        <a class="nav-link bh-nav-link @(ctrl == "Home" ? "active" : "")"
-                           asp-controller="Home" asp-action="Index">
+                        <a class="nav-link bh-nav-link @(ctrl == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">
                             <img src="~/images/icons/home-nav.png" asp-append-version="true" alt="" class="bh-nav-icon" /> Home
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link bh-nav-link @(ctrl == "Signage" ? "active" : "")"
-                           asp-controller="Signage"
-                           asp-action="Index">
+                        <a class="nav-link bh-nav-link @(ctrl is "Signboard" or "Signage" ? "active" : "")" asp-controller="Signage" asp-action="Index">
                             <img src="~/images/icons/decoder-nav.png" asp-append-version="true" alt="" class="bh-nav-icon" /> Decoder
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link bh-nav-link @(ctrl == "Trip" ? "active" : "")"
-                           asp-controller="Trip" asp-action="Index">
+                        <a class="nav-link bh-nav-link @(ctrl == "Trip" ? "active" : "")" asp-controller="Trip" asp-action="Index">
                             <img src="~/images/icons/trip-nav.png" asp-append-version="true" alt="" class="bh-nav-icon" /> Plan Trip
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link bh-nav-link @(ctrl == "Alarm" ? "active" : "")"
-                           asp-controller="Notification" asp-action="Index">
+                        <a class="nav-link bh-nav-link @(ctrl == "Alarm" ? "active" : "")" asp-controller="Notification" asp-action="Index">
                             <img src="~/images/icons/alarm-nav.png" asp-append-version="true" alt="" class="bh-nav-icon" /> Alarm
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link bh-nav-link @(ctrl == "SavedRoutes" ? "active" : "")"
-                           asp-controller="SavedRoutes" asp-action="Index">
+                        <a class="nav-link bh-nav-link @(ctrl == "SavedRoutes" ? "active" : "")" asp-controller="SavedRoutes" asp-action="Index">
                             <img src="~/images/icons/save-nav.png" asp-append-version="true" alt="" class="bh-nav-icon" /> Saved Routes
                         </a>
                     </li>
@@ -82,8 +80,8 @@
         <div class="bh-footer-red"></div>
     </footer>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>window.BH = { suggestUrl: "@Url.Action("Suggest", "Trip")" };</script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
