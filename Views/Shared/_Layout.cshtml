@@ -1,47 +1,86 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Byahero</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] - ByaHero</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Byahero.styles.css" asp-append-version="true" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Byahero</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
+<body class="d-flex flex-column min-vh-100">
+    @{
+        var ctrl = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    }
+
+    <header class="bg-white bh-header sticky-top">
+        <nav class="navbar navbar-expand-md navbar-light container py-2">
+            <a class="navbar-brand d-flex align-items-center gap-2"
+               asp-controller="Home" asp-action="Index"
+               style="color:#1858b8; font-weight:800; font-size:1.3rem;">
+                <img src="~/images/icons/logo.png" asp-append-version="true" alt="ByaHero" class="bh-logo-img" />
+                <span>ByaHero</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#bhNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="bhNav">
+                <ul class="navbar-nav mx-auto gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link bh-nav-link @(ctrl == "Home" ? "active" : "")"
+                           asp-controller="Home" asp-action="Index">
+                            <img src="~/images/icons/home-nav.png" asp-append-version="true" alt="" class="bh-nav-icon" /> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link bh-nav-link @(ctrl == "Signboard" ? "active" : "")"
+                           asp-controller="Signboard" asp-action="Index">
+                            <img src="~/images/icons/decoder-nav.png" asp-append-version="true" alt="" class="bh-nav-icon" /> Decoder
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link bh-nav-link @(ctrl == "Trip" ? "active" : "")"
+                           asp-controller="Trip" asp-action="Index">
+                            <img src="~/images/icons/trip-nav.png" asp-append-version="true" alt="" class="bh-nav-icon" /> Plan Trip
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link bh-nav-link @(ctrl == "Alarm" ? "active" : "")"
+                           asp-controller="Alarm" asp-action="Index">
+                            <img src="~/images/icons/alarm-nav.png" asp-append-version="true" alt="" class="bh-nav-icon" /> Alarm
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link bh-nav-link @(ctrl == "SavedRoutes" ? "active" : "")"
+                           asp-controller="SavedRoutes" asp-action="Index">
+                            <img src="~/images/icons/save-nav.png" asp-append-version="true" alt="" class="bh-nav-icon" /> Saved Routes
+                        </a>
+                    </li>
+                </ul>
             </div>
         </nav>
+        <div class="bh-nav-stripe"></div>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Byahero - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <main role="main" class="flex-grow-1 pb-5">
+        @RenderBody()
+    </main>
+
+    <footer class="bh-footer mt-auto">
+        <div class="bh-footer-blue">
+            <div class="container py-3 text-white small">
+                <div class="fw-semibold"><i class="bi bi-geo-alt me-1"></i> Manila City commute guide</div>
+                <div style="opacity:0.8; font-size:0.78rem;">
+                    &copy; OpenStreetMap contributors &nbsp;&bull;&nbsp; Fares are estimates.
+                </div>
+            </div>
         </div>
+        <div class="bh-footer-yellow"></div>
+        <div class="bh-footer-red"></div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
