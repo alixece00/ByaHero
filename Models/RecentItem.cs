@@ -1,4 +1,4 @@
-﻿namespace Byahero.Models;
+﻿namespace ByaHero.Models;
 public class RecentItem
 {
     public string Type { get; set; } = "";   // "Signboard" or "Stop"
