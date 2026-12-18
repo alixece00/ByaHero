@@ -1,0 +1,173 @@
+﻿@{
+    ViewData["Title"] = "Plan a Trip";
+    string fromVal = ViewBag.From as string ?? "";
+    string toVal = ViewBag.To as string ?? "";
+    bool missingFrom = ViewBag.MissingFrom is bool mf && mf;
+    bool missingTo = ViewBag.MissingTo is bool mt && mt;
+    bool sameLocation = ViewBag.SameLocation is bool sl && sl;
+    bool showResults = ViewBag.ShowResults is bool sr && sr;
+}
+
+<div class="container py-4">
+    <div class="mb-4">
+        <div class="d-flex align-items-center gap-2">
+            <img src="~/images/icons/plan_trip_icon.png" asp-append-version="true" alt="" class="bh-title-icon" />
+            <h1 class="bh-page-title mb-0">Plan a Trip</h1>
+        </div>
+        <p class="text-muted mt-1 mb-0">Get step-by-step directions, with estimated time and fare.</p>
+    </div>
+
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-4">
+            <div class="bh-card p-4">
+                <h5 class="fw-bold mb-3">Plan your byahe</h5>
+                <form asp-controller="Trip" asp-action="Index" method="get">
+                    <input type="hidden" name="submitted" value="true" />
+                    <div class="d-flex gap-2 align-items-center mb-2">
+                        <div class="flex-grow-1 d-flex flex-column gap-3">
+                            <div>
+                                <label class="bh-eyebrow d-block mb-1" for="fromInput">From</label>
+                                <input id="fromInput" name="from" type="text" value="@fromVal"
+                                       class="form-control @(missingFrom || sameLocation ? "border-danger" : "")"
+                                       placeholder="Enter a starting point" />
+                                @if (missingFrom)
+                                {
+                                    <div class="text-danger small mt-1">Enter a starting point.</div>
+                                }
+                            </div>
+                            <div>
+                                <label class="bh-eyebrow d-block mb-1" for="toInput">To</label>
+                                <input id="toInput" name="to" type="text" value="@toVal"
+                                       class="form-control @(missingTo || sameLocation ? "border-danger" : "")"
+                                       placeholder="Enter a destination" />
+                                @if (missingTo)
+                                {
+                                    <div class="text-danger small mt-1">Enter a destination.</div>
+                                }
+                            </div>
+                        </div>
+                        <button type="button" id="swapBtn" class="btn btn-light border mt-3 px-2 py-3" title="Swap">
+                            <i class="bi bi-arrow-down-up"></i>
+                        </button>
+                    </div>
+
+                    @if (sameLocation)
+                    {
+                        <div class="text-danger small mb-2">From and To must be different locations.</div>
+                    }
+
+                    <button type="submit" class="btn btn-primary w-100 fw-semibold mt-2">
+                        &rarr; Find route
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        @if (showResults)
+        {
+            <div class="col-lg-8">
+                <div class="bh-card p-4 mb-3">
+                    <div class="bh-hero-strip d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                        <div>
+                            <div class="small text-uppercase fw-semibold" style="opacity:0.8;">Best Route</div>
+                            <div class="fs-2 fw-bold">20 min &bull; ₱28.00</div>
+                            <div class="small" style="opacity:0.8;">Estimated time and fare</div>
+                        </div>
+                        <span class="badge rounded-pill px-3 py-2 fw-bold" style="background:rgba(255,255,255,0.2);">
+                            WALK + JEEPNEY
+                        </span>
+                    </div>
+
+                    <div class="bh-step-item">
+                        <div class="bh-step-badge walk">01</div>
+                        <div class="bh-step-icon"><i class="bi bi-person-walking"></i></div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between">
+                                <span class="fw-bold">Walk 3 mins</span>
+                                <span class="badge bg-light text-primary border">3 min</span>
+                            </div>
+                            <div class="text-muted small">to the jeepney loading area on España Boulevard</div>
+                        </div>
+                    </div>
+
+                    <div class="bh-step-item">
+                        <div class="bh-step-badge">02</div>
+                        <div class="bh-step-icon"><i class="bi bi-bus-front-fill"></i></div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between">
+                                <span class="fw-bold">Ride a Jeepney</span>
+                                <span class="badge bg-light text-primary border">8 min</span>
+                            </div>
+                            <div class="small mt-1 d-flex flex-wrap align-items-center gap-2">
+                                <span class="text-muted">Look for</span>
+                                <span class="bh-signboard-tag">LEGARDA</span>
+                                <span class="bh-signboard-tag">MAGSAYSAY BLVD.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bh-step-item mb-3">
+                        <div class="bh-step-badge">03</div>
+                        <div class="bh-step-icon"><i class="bi bi-bus-front-fill"></i></div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between">
+                                <span class="fw-bold">Ride a Jeepney</span>
+                                <span class="badge bg-light text-primary border">9 min</span>
+                            </div>
+                            <div class="small mt-1 d-flex flex-wrap align-items-center gap-2">
+                                <span class="text-muted">Look for</span>
+                                <span class="bh-signboard-tag">STOP &amp; SHOP</span>
+                                <span class="bh-signboard-tag">V. MAPA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <a asp-controller="Alarm" asp-action="Index" asp-route-destination="@toVal"
+                           class="btn btn-warning fw-bold px-4">
+                            <i class="bi bi-bell me-1"></i> Set Drop-Off Alarm
+                        </a>
+                        <a asp-controller="SavedRoutes" asp-action="Index"
+                           class="btn btn-outline-primary fw-semibold px-4">
+                            <i class="bi bi-bookmark me-1"></i> Save route
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Alternatives -->
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="bh-card p-3">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="badge bg-primary-subtle text-primary">Alternative 1</span>
+                                <strong class="small">24 min &bull; ₱31.00</strong>
+                            </div>
+                            <div class="fw-semibold small">Walk + LRT</div>
+                            <div class="text-muted small">Via Pureza LRT Station</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="bh-card p-3">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="badge bg-primary-subtle text-primary">Alternative 2</span>
+                                <strong class="small">29 min &bull; ₱26.00</strong>
+                            </div>
+                            <div class="fw-semibold small">Walk + Jeepney</div>
+                            <div class="text-muted small">Via Magsaysay Blvd.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('swapBtn').addEventListener('click', function () {
+            const f = document.getElementById('fromInput');
+            const t = document.getElementById('toInput');
+            [f.value, t.value] = [t.value, f.value];
+        });
+    </script>
+}
