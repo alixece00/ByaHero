@@ -1,136 +1,429 @@
-﻿@model ByaHero.Models.SignboardRoute
+@model ByaHero.Models.SignageViewModel
+@using System.Text.Json
+
 @{
     ViewData["Title"] = "Signboard Decoder";
-    string query = ViewBag.Query as string ?? Model.Signboard;
-    bool notFound = ViewBag.NotFound is bool nf && nf;
-    var quickChips = new[] { "QUIAPO", "CUBAO", "RECTO", "UNITED NATIONS" };
+
+    string query = Model.SignageText ?? string.Empty;
+
+    var quickChips = new[]
+    {
+        "QUIAPO",
+        "RECTO",
+        "UNITED NATIONS"
+    };
 }
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
 <div class="container py-4">
+
+    <!-- Page heading -->
     <div class="mb-4">
         <div class="d-flex align-items-center gap-2">
-            <img src="~/images/icons/signboard_decoder_icon.png" asp-append-version="true" alt="" class="bh-title-icon" />
+            <img src="~/images/icons/signboard_decoder_icon.png"
+                 asp-append-version="true"
+                 alt=""
+                 class="bh-title-icon" />
+
             <h1 class="bh-page-title mb-0">Signboard Decoder</h1>
         </div>
-        <p class="text-muted mt-1 mb-0">Read a jeepney signboard and preview its stops.</p>
+
+        <p class="text-muted mt-1 mb-0">
+            Read a jeepney signboard and check its route.
+        </p>
     </div>
 
     <div class="row g-4 align-items-start">
+
+        <!-- LEFT COLUMN -->
         <div class="col-lg-5 d-flex flex-column gap-4">
+
+            <!-- SIGNAGE SEARCH -->
             <div class="bh-card p-4">
-                <div class="bh-eyebrow mb-2">Karatula sa Sasakyan</div>
-                <form asp-controller="Signboard" asp-action="Index" method="get" class="d-flex gap-2 mb-3">
+
+                <div class="bh-eyebrow mb-2">
+                    Karatula sa Sasakyan
+                </div>
+
+                <form id="decodeForm"
+                      asp-controller="Signage"
+                      asp-action="DecodeSignage"
+                      method="post"
+                      class="d-flex gap-2 mb-3">
+
+                    @Html.AntiForgeryToken()
+
                     <div class="input-group">
-                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
-                        <input type="text" name="query" value="@query"
-                               class="form-control @(notFound ? "is-invalid border-danger" : "")"
-                               placeholder="e.g. QUIAPO, CUBAO..." required />
+                        <span class="input-group-text bg-white">
+                            <i class="bi bi-search"></i>
+                        </span>
+
+                        <input asp-for="SignageText"
+                               class="form-control"
+                               placeholder="e.g. QUIAPO, CUBAO..."
+                               required />
                     </div>
-                    <button type="submit" class="btn btn-primary px-4 fw-semibold">Search</button>
+
+                    <button type="submit"
+                            class="btn btn-primary px-4 fw-semibold">
+                        Search
+                    </button>
                 </form>
 
+                <span asp-validation-for="SignageText"
+                      class="text-danger small"></span>
+
+                <!-- Quick search chips -->
                 <div class="d-flex flex-wrap gap-2">
+
                     @foreach (var chip in quickChips)
                     {
-                        var isActive = string.Equals(query, chip, StringComparison.OrdinalIgnoreCase);
-                        <a asp-controller="Signboard" asp-action="Index" asp-route-query="@chip"
-                           class="bh-chip @(isActive ? "active" : "")">@chip</a>
+                        var isActive = string.Equals(
+                            query,
+                            chip,
+                            StringComparison.OrdinalIgnoreCase
+                        );
+
+                        <button type="button"
+                                class="bh-chip @(isActive ? "active" : "")"
+                                onclick="searchSignage('@chip')">
+                            @chip
+                        </button>
                     }
+
                 </div>
             </div>
 
-            @if (notFound)
+            <!-- DECODER RESULT -->
+            @if (!string.IsNullOrWhiteSpace(Model.Message))
             {
                 <div class="bh-card p-4">
-                    <span class="bh-icon-box mb-3" style="background:#ffe4e6; color:#dc2626;">
-                        <i class="bi bi-question-lg"></i>
-                    </span>
-                    <h5 class="fw-bold mb-1">Signboard not found</h5>
-                    <p class="text-muted small mb-0">
-                        Check the spelling or select a signboard above. The map shows a sample route for <strong>@Model.Signboard</strong>.
-                    </p>
-                </div>
-            }
-            else
-            {
-                <div class="bh-card p-4">
-                    <div class="d-flex justify-content-between align-items-start mb-3">
+
+                    <div class="d-flex align-items-center gap-2 mb-3">
+
+                        <span class="bh-icon-box"
+                              style="background:@(Model.IsFound ? "#dcfce7" : "#ffe4e6"); color:@(Model.IsFound ? "#16a34a" : "#dc2626");">
+
+                            <i class="bi @(Model.IsFound ? "bi-check-lg" : "bi-question-lg")"></i>
+                        </span>
+
                         <div>
-                            <div class="bh-eyebrow mb-1">Signboard Route</div>
-                            <h4 class="fw-bold mb-0">@Model.Origin &rarr; @Model.Destination</h4>
+                            <h5 class="fw-bold mb-0">
+                                @(Model.IsFound ? "Signboard decoded" : "No matching signboard")
+                            </h5>
+
+                            <p class="text-muted small mb-0">
+                                @Model.Message
+                            </p>
                         </div>
-                        <span class="badge rounded-pill px-3 py-2"
-                              style="background:#eaf2ff; color:#1858b8;">Est. @Model.FareEstimate</span>
+
                     </div>
 
-                    <div class="small fw-semibold text-muted mb-2">Major stops</div>
-                    <div class="bh-timeline mb-4">
-                        @for (int i = 0; i < Model.MajorStops.Count; i++)
-                        {
-                            var stop = Model.MajorStops[i];
-                            var dotClass = i == 0 ? "start" : (i == Model.MajorStops.Count - 1 ? "" : "mid");
-                            var role = i == 0 ? "Boarding area" : (i == Model.MajorStops.Count - 1 ? "Route end" : "Major stop");
-                            <div class="bh-timeline-item d-flex justify-content-between align-items-center">
-                                <span class="bh-dot @dotClass"></span>
-                                <span class="fw-semibold">@stop</span>
-                                <div class="d-flex align-items-center gap-2">
-                                    <span class="text-muted small">@role</span>
-                                    <a asp-controller="Alarm" asp-action="Index" asp-route-destination="@stop"
-                                       class="btn btn-sm @(i == Model.MajorStops.Count - 1 ? "btn-warning" : "btn-light border")">
-                                        <i class="bi bi-bell"></i>
-                                    </a>
+                    @if (Model.IsFound && Model.RouteNames.Any())
+                    {
+                        <div class="small fw-semibold text-muted mb-2">
+                            Matching routes
+                        </div>
+
+                        <div class="d-flex flex-column gap-2">
+
+                            @foreach (var route in Model.RouteNames)
+                            {
+                                <div class="p-3 rounded border bg-light">
+                                    <i class="bi bi-signpost-2 text-primary me-2"></i>
+                                    <strong>@route</strong>
                                 </div>
-                            </div>
-                        }
-                    </div>
+                            }
 
-                    <div class="d-flex gap-2">
-                        <a asp-controller="Signboard" asp-action="CheckStop"
-                           class="btn btn-primary fw-semibold flex-grow-1">
-                            Does it reach my stop?
-                        </a>
-                        <a asp-controller="SavedRoutes" asp-action="Index"
-                           class="btn btn-outline-primary fw-semibold">
-                            <i class="bi bi-bookmark"></i> Save route
-                        </a>
-                    </div>
+                        </div>
+                    }
+
                 </div>
             }
+
+            <!-- ROUTE COMPATIBILITY CHECKER -->
+            @if (Model.IsFound)
+            {
+                <div class="bh-card p-4">
+
+                    <div class="bh-eyebrow mb-2">
+                        Destination Checker
+                    </div>
+
+                    <h5 class="fw-bold mb-2">
+                        Does this route reach your destination?
+                    </h5>
+
+                    <form id="compatibilityForm"
+                          asp-controller="Signage"
+                          asp-action="CheckRouteCompatibility"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="SignageText"
+                               value="@Model.SignageText" />
+
+                        <div class="input-group mb-3">
+
+                            <span class="input-group-text bg-white">
+                                <i class="bi bi-geo-alt"></i>
+                            </span>
+
+                            <input asp-for="DestinationText"
+                                   class="form-control"
+                                   placeholder="Enter your destination..."
+                                   required />
+
+                            <button type="submit"
+                                    class="btn btn-primary fw-semibold">
+                                Check
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <!-- COMPATIBILITY RESULT -->
+                    @if (!string.IsNullOrWhiteSpace(Model.Destination))
+                    {
+                        <div class="border rounded p-3">
+
+                            <div class="d-flex align-items-center gap-2 mb-2">
+
+                                <i class="bi @(Model.IsCompatible ? "bi-check-circle-fill text-success" : "bi-x-circle-fill text-danger") fs-5"></i>
+
+                                <strong>
+                                    @(Model.IsCompatible ? "Destination found!" : "Destination not found")
+                                </strong>
+
+                            </div>
+
+                            <p class="small mb-2">
+                                @Model.Message
+                            </p>
+
+                            <div class="small text-muted mb-2">
+                                Destination: <strong>@Model.Destination</strong>
+                            </div>
+
+                            @if (Model.MatchingStops.Any())
+                            {
+                                <div class="small fw-semibold mb-2">
+                                    Matching stops:
+                                </div>
+
+                                <ul class="mb-0">
+                                    @foreach (var stop in Model.MatchingStops)
+                                    {
+                                        <li>@stop</li>
+                                    }
+                                </ul>
+                            }
+
+                            @if (!Model.IsCompatible)
+                            {
+                                <p class="small text-muted mb-0">
+                                    Try another destination or check the spelling.
+                                </p>
+                            }
+
+                        </div>
+                    }
+
+                </div>
+            }
+
         </div>
 
+        <!-- RIGHT COLUMN: MAP PREVIEW -->
         <div class="col-lg-7">
+
             <div class="bh-card p-4">
+
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="fw-bold mb-0"><i class="bi bi-geo-alt text-primary me-1"></i> Route preview</h5>
-                    <span class="badge rounded-pill px-3 py-2" style="background:#eaf2ff; color:#1858b8;">Sample route</span>
+
+                    <h5 class="fw-bold mb-0">
+                        <i class="bi bi-geo-alt text-primary me-1"></i>
+                        Route preview
+                    </h5>
+
+                    <span class="badge rounded-pill px-3 py-2"
+                          style="background:#eaf2ff; color:#1858b8;">
+                        @(Model.MapSegments.Any() ? "Matching routes" : "Preview")
+                    </span>
+
                 </div>
-                <div id="routeMap"></div>
-                <div class="d-flex flex-wrap gap-3 mt-3 small text-muted align-items-center">
-                    <strong class="text-dark">Map key</strong>
-                    <span><span style="color:#1858b8; font-weight:900;">—</span> Route</span>
-                    <span><span style="color:#16a34a;">●</span> Boarding area</span>
-                    <span><span style="color:#eab308;">●</span> Major stop</span>
-                    <span><span style="color:#1858b8;">●</span> Route end</span>
+
+                <!-- Interactive map -->
+                <div id="routeMap"
+                     class="rounded"
+                     style="height:350px; width:100%; background:#f1f5f9;">
                 </div>
+
+                <!-- Dynamic route legend -->
+                <div id="routeLegend"
+                     class="d-flex flex-column gap-2 mt-3 small">
+                </div>
+
+                @if (!Model.MapSegments.Any() && !Model.MapStops.Any())
+                {
+                    <p class="small text-muted mt-3 mb-0">
+                        Search for a signage to display all its matching routes on the map.
+                    </p>
+                }
+
             </div>
+
         </div>
+
     </div>
 </div>
 
 @section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
     <script>
-        const stops = [
-            { name: "@Model.Origin", lat: 14.6195, lng: 121.0511, color: "#16a34a" },
-            { name: "@(Model.MajorStops.Count > 1 ? Model.MajorStops[1] : "Recto")", lat: 14.6033, lng: 120.9896, color: "#eab308" },
-            { name: "@Model.Destination", lat: 14.5989, lng: 120.9838, color: "#1858b8" }
+
+        // Fills in the signage input and submits the decoder form.
+        function searchSignage(signage) {
+            const input = document.getElementById("SignageText");
+            const form = document.getElementById("decodeForm");
+
+            if (input && form) {
+                input.value = signage;
+                form.submit();
+            }
+        }
+
+        // Map data supplied by the controller.
+        const mapSegments = @Html.Raw(JsonSerializer.Serialize(Model.MapSegments));
+        const mapStops = @Html.Raw(JsonSerializer.Serialize(Model.MapStops));
+
+        const mapElement = document.getElementById("routeMap");
+        const legendElement = document.getElementById("routeLegend");
+
+        // Different colors for different routes.
+        const routeColors = [
+            "#2563eb",
+            "#e11d48",
+            "#16a34a",
+            "#9333ea",
+            "#ea580c",
+            "#0891b2",
+            "#ca8a04",
+            "#4f46e5"
         ];
-        const map = L.map('routeMap').setView([14.6085, 121.018], 13);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(map);
-        const polyline = L.polyline(stops.map(s => [s.lat, s.lng]), { color: '#1858b8', weight: 5 }).addTo(map);
-        stops.forEach(s => L.circleMarker([s.lat, s.lng], { radius: 8, fillColor: s.color, color: '#fff', weight: 2, fillOpacity: 1 }).addTo(map).bindPopup(s.name));
-        map.fitBounds(polyline.getBounds(), { padding: [35, 35] });
+
+        if (mapElement && (mapSegments.length > 0 || mapStops.length > 0)) {
+
+            const map = L.map("routeMap").setView([14.5995, 120.9842], 12);
+
+            // OpenStreetMap tiles.
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            const allCoordinates = [];
+
+            // Assign one consistent color to each distinct route.
+            const routeNames = [...new Set(
+                mapSegments.map(segment => segment.RouteName)
+            )];
+
+            const colorByRoute = {};
+
+            routeNames.forEach((routeName, index) => {
+                colorByRoute[routeName] =
+                    routeColors[index % routeColors.length];
+            });
+
+            // Draw every matching route.
+            mapSegments.forEach(segment => {
+
+                const coordinates = segment.Points.map(point => [
+                    point.Latitude,
+                    point.Longitude
+                ]);
+
+                if (coordinates.length > 0) {
+
+                    const routeColor = colorByRoute[segment.RouteName];
+
+                    L.polyline(coordinates, {
+                        color: routeColor,
+                        weight: 5,
+                        opacity: 0.85
+                    })
+                        .addTo(map)
+                        .bindPopup(
+                            "<strong>" + segment.RouteName +
+                            "</strong><br>Direction: " + segment.Direction
+                        );
+
+                    allCoordinates.push(...coordinates);
+                }
+            });
+
+            // Display stop markers.
+            mapStops.forEach(stop => {
+
+                const coordinate = [
+                    stop.Latitude,
+                    stop.Longitude
+                ];
+
+                const markerColor = colorByRoute[stop.RouteName] || "#2563eb";
+
+                L.circleMarker(coordinate, {
+                    radius: 5,
+                    color: markerColor,
+                    fillColor: markerColor,
+                    fillOpacity: 0.9
+                })
+                    .addTo(map)
+                    .bindPopup(
+                        "<strong>" + stop.StopName +
+                        "</strong><br>" + stop.RouteName
+                    );
+
+                allCoordinates.push(coordinate);
+            });
+
+            // Generate a legend showing each route and its color.
+            routeNames.forEach(routeName => {
+
+                const legendItem = document.createElement("div");
+                legendItem.className = "d-flex align-items-center gap-2";
+
+                const colorIndicator = document.createElement("span");
+                colorIndicator.style.width = "12px";
+                colorIndicator.style.height = "12px";
+                colorIndicator.style.borderRadius = "50%";
+                colorIndicator.style.backgroundColor = colorByRoute[routeName];
+
+                const routeLabel = document.createElement("span");
+                routeLabel.textContent = routeName;
+
+                legendItem.appendChild(colorIndicator);
+                legendItem.appendChild(routeLabel);
+
+                legendElement.appendChild(legendItem);
+            });
+
+            // Automatically zoom to show all matching routes.
+            if (allCoordinates.length > 0) {
+                map.fitBounds(allCoordinates, {
+                    padding: [30, 30]
+                });
+            }
+        }
+
     </script>
 }
