@@ -8,7 +8,12 @@ namespace Byahero.Controllers
     {
         public IActionResult Index()
         {
-            return View();
+            var recents = new List<RecentItem>
+    {
+        new() { Type = "Signboard", Name = "CUBAO - DIVISORIA", Icon = "bi-signpost-split", Controller = "Decoder" },
+        new() { Type = "Stop", Name = "Pureza LRT Station", Icon = "bi-geo-alt", Controller = "PlanTrip" }
+    };
+            return View(recents);
         }
 
         public IActionResult Privacy()
