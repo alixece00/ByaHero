@@ -1,0 +1,222 @@
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    background: #f4f7fd;
+}
+
+.main-content {
+    flex: 1;
+}
+
+.page-wrap {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 28px 24px 8px;
+}
+
+.byahero-nav .container-xl {
+    max-width: 1140px;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+@media (min-width: 1188px) {
+    .footer-blue {
+        padding-left: calc((100vw - 1140px) / 2 + 24px);
+    }
+}
+
+html, body {
+    overflow-x: hidden;
+}
+
+.byahero-nav {
+    background: #fff;
+    padding: 10px 0;
+}
+
+.byahero-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: #1a56b8;
+}
+
+    .byahero-brand:hover {
+        color: #14428f;
+    }
+
+.brand-logo {
+    height: 32px;
+    width: auto;
+    display: block;
+}
+
+.nav-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    color: #3d4a63;
+    font-size: .8rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .nav-pill:hover {
+        background: #eef3ff;
+        color: #1a56b8;
+    }
+
+    .nav-pill.active {
+        background: #e6efff;
+        border-color: #cfdcff;
+        color: #14284b;
+        font-weight: 700;
+    }
+
+.nav-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    font-size: .75rem;
+}
+
+.icon-blue {
+    background: #e1ebff;
+    color: #1a56b8;
+}
+
+.icon-orange {
+    background: #ffe9dc;
+    color: #e0602d;
+}
+
+.icon-yellow {
+    background: #fff0b8;
+    color: #b8860b;
+}
+
+.nav-pill.active .icon-yellow {
+    background: #ffd43b;
+    color: #14284b;
+}
+
+.tricolor {
+    display: flex;
+    height: 3px;
+}
+
+    .tricolor .c-blue {
+        flex: 76;
+        background: #1a56b8;
+    }
+
+    .tricolor .c-yellow {
+        flex: 16;
+        background: #ffd43b;
+    }
+
+    .tricolor .c-red {
+        flex: 8;
+        background: #d33b3b;
+    }
+
+/* ---------- footer ---------- */
+.byahero-footer {
+    display: flex;
+    min-height: 56px;
+    margin-top: 40px;
+}
+
+.footer-blue {
+    flex: 66;
+    background: #1a56b8;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 0 8px 24px;
+}
+
+.footer-main {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.footer-note {
+    font-size: .65rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, .8);
+}
+
+    .footer-note a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+        .footer-note a:hover {
+            text-decoration: underline;
+            color: #fff;
+        }
+
+.footer-gap {
+    margin-left: 24px;
+}
+
+.footer-yellow {
+    flex: 19;
+    background: #ffd43b;
+}
+
+.footer-red {
+    flex: 15;
+    background: #d33b3b;
+}
+
+@media (max-width: 991px) {
+    .nav-pill {
+        padding: 8px 10px;
+    }
+
+    .navbar-nav {
+        margin-top: 10px;
+    }
+}
+
+.byahero-brand {
+    gap: 2px;
+}
+
+.brand-text {
+    font-weight: 800;
+    font-size: 1.45rem;
+    color: #1a56b8;
+    letter-spacing: -0.02em;
+}
+
+@media (max-width: 575px) {
+    .footer-gap {
+        display: block;
+        margin-left: 0;
+    }
+}
