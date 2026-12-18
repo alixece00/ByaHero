@@ -20,11 +20,10 @@ namespace ByaHero.WebAPI
                 )
             );
 
-            // Register the signage service
             builder.Services.AddScoped<ISignageService, SignageService>();
-
-            // Register the offline route service
             builder.Services.AddScoped<IOfflineRouteService, OfflineRouteService>();
+            builder.Services.AddScoped<IGeofenceService, GeofenceService>();
+            builder.Services.AddScoped<INavigationService, NavigationService>();
 
             builder.Services.AddOpenApi();
 
