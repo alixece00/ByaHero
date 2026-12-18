@@ -2,7 +2,7 @@ using ByaHero.WebAPI.Data;
 using ByaHero.WebAPI.Services;
 using Microsoft.EntityFrameworkCore;
 
-namespace ByaHero.WebAPI
+namespace ByaHero
 {
     public class Program
     {
@@ -10,15 +10,11 @@ namespace ByaHero.WebAPI
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Register controllers
-            builder.Services.AddControllers();
+            builder.Services.AddControllersWithViews();
 
-            // Connect to the ByaHero database
             builder.Services.AddDbContext<ByaHeroDbContext>(options =>
                 options.UseSqlServer(
-                    builder.Configuration.GetConnectionString("DefaultConnection")
-                )
-            );
+                    builder.Configuration.GetConnectionString("DefaultConnection")));
 
             builder.Services.AddScoped<ISignageService, SignageService>();
             builder.Services.AddScoped<IOfflineRouteService, OfflineRouteService>();
@@ -33,12 +29,26 @@ namespace ByaHero.WebAPI
             {
                 app.MapOpenApi();
             }
+            else
+            {
+                app.UseExceptionHandler("/Home/Error");
+                app.UseHsts();
+            }
 
             app.UseHttpsRedirection();
 
+            app.UseRouting();
+
             app.UseAuthorization();
 
+            app.MapStaticAssets();
+
             app.MapControllers();
+
+            app.MapControllerRoute(
+                name: "default",
+                pattern: "{controller=Home}/{action=Index}/{id?}")
+                .WithStaticAssets();
 
             app.Run();
         }

@@ -1,34 +1,141 @@
-﻿using ByaHero.WebAPI.DTOs;
-using ByaHero.WebAPI.Services;
+using ByaHero.Models;
+using ByaHero.Data;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
-namespace ByaHero.WebAPI.Controllers
+namespace ByaHero.Controllers;
+
+public class SignageController(ByaHeroDbContext context) : Controller
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class SignageController : ControllerBase
+    public IActionResult Index()
     {
-        private readonly ISignageService _signageService;
+        return View(new SignageViewModel());
+    }
 
-        public SignageController(ISignageService signageService)
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> DecodeSignage(
+        [Bind("SignageText,DestinationText")] SignageViewModel model)
+    {
+        if (string.IsNullOrWhiteSpace(model.SignageText))
         {
-            _signageService = signageService;
+            model.IsFound = false;
+            model.Message = "Please enter a signage.";
+
+            return View("Index", model);
         }
 
-        // Decode signage and display matching routes
-        [HttpPost("decode")]
-        public async Task<ActionResult<SignageResponseDto>> DecodeSignage([FromBody] SignageRequestDto request)
+        string signage = model.SignageText.Trim().ToUpperInvariant();
+
+        var matchingSignages = await context.Signages
+            .AsNoTracking()
+            .Include(s => s.Route)
+            .Where(s => s.SignageText.ToUpper() == signage)
+            .ToListAsync();
+
+        if (!matchingSignages.Any())
         {
-            var result = await _signageService.DecodeSignageAsync(request);
-            return Ok(result);
+            model.IsFound = false;
+            model.Message = "No matching signage found.";
+
+            return View("Index", model);
         }
 
-        // Check whether a route passes the destination
-        [HttpPost("check-compatibility")]
-        public async Task<ActionResult<RouteCompatibilityDto>> CheckRouteCompatibility([FromBody] SignageRequestDto request)
+        model.RouteNames = matchingSignages
+            .Select(s => s.Route.RouteName)
+            .Distinct()
+            .ToList();
+
+        model.IsFound = true;
+        model.Message = "Matching route found.";
+
+        return View("Index", model);
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> CheckRouteCompatibility(
+        [Bind("SignageText, DestinationText")] SignageViewModel model)
+    {
+        if (string.IsNullOrWhiteSpace(model.SignageText))
         {
-            var result = await _signageService.CheckRouteCompatibilityAsync(request);
-            return Ok(result);
+            model.IsCompatible = false;
+            model.Message = "Please enter a signage.";
+
+            return View("Index", model);
         }
+
+        if (string.IsNullOrWhiteSpace(model.DestinationText))
+        {
+            model.IsCompatible = false;
+            model.Message = "Please provide a destination.";
+
+            return View("Index", model);
+        }
+
+        string signage = model.SignageText.Trim().ToUpperInvariant();
+        string destination = model.DestinationText.Trim().ToUpperInvariant();
+
+        var matchingSignages = await context.Signages
+            .AsNoTracking()
+            .Include(s => s.Route)
+                .ThenInclude(r => r.Trips)
+                    .ThenInclude(t => t.TripStops)
+                        .ThenInclude(ts => ts.Stop)
+                            .ThenInclude(s => s.Place)
+            .Where(s => s.SignageText.ToUpper() == signage)
+            .ToListAsync();
+
+        if (!matchingSignages.Any())
+        {
+            model.IsCompatible = false;
+            model.Message = "No matching signage found.";
+            model.Destination = model.DestinationText;
+
+            return View("Index", model);
+        }
+
+        var compatibleRoutes = matchingSignages
+            .Select(s => s.Route)
+            .DistinctBy(r => r.RouteId)
+            .Where(route => route.Trips
+                .SelectMany(t => t.TripStops)
+                .Any(ts =>
+                    ts.Stop.StopName.ToUpper().Contains(destination) ||
+                    (ts.Stop.Aliases != null &&
+                     ts.Stop.Aliases.ToUpper().Contains(destination)) ||
+                    (ts.Stop.Place != null &&
+                     (ts.Stop.Place.PlaceName.ToUpper().Contains(destination) ||
+                      (ts.Stop.Place.Aliases != null &&
+                       ts.Stop.Place.Aliases.ToUpper().Contains(destination))))))
+            .ToList();
+
+        model.MatchingStops = compatibleRoutes
+            .SelectMany(route => route.Trips)
+            .SelectMany(trip => trip.TripStops)
+            .Select(ts => ts.Stop)
+            .Where(stop =>
+                stop.StopName.ToUpper().Contains(destination) ||
+                (stop.Aliases != null &&
+                 stop.Aliases.ToUpper().Contains(destination)) ||
+                (stop.Place != null &&
+                 (stop.Place.PlaceName.ToUpper().Contains(destination) ||
+                  (stop.Place.Aliases != null &&
+                   stop.Place.Aliases.ToUpper().Contains(destination)))))
+            .Select(stop => stop.StopName)
+            .Distinct()
+            .ToList();
+
+        model.IsCompatible = compatibleRoutes.Any();
+        model.Destination = model.DestinationText;
+
+        model.Message = model.IsCompatible
+            ? "The route passes your destination."
+            : "The route does not pass your destination.";
+
+        model.RouteNames = compatibleRoutes
+            .Select(route => route.RouteName)
+            .Distinct()
+            .ToList();
+
+        return View("Index", model);
     }
 }
