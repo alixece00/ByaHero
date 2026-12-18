@@ -1,4 +1,4 @@
-﻿namespace ByaHero.WebAPI.Models;
+﻿namespace ByaHero.Models;
 
 public partial class Stop
 {
