@@ -1,0 +1,408 @@
+/* Home page (Views/Home/Index.cshtml) — matches the Figma "Home" screens. */
+
+.page-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 16px 40px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: 230px;
+    padding: 2.1rem 2.2rem 2.3rem;
+    margin-bottom: 1.6rem;
+    border-radius: 18px;
+    color: #fff;
+    background: linear-gradient(115deg, #0d47a8 0%, #1660d6 55%, #0c3c8f 100%);
+    box-shadow: 0 12px 28px rgba(15, 41, 74, 0.16);
+}
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 78% 20%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 45%);
+        pointer-events: none;
+    }
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 62%;
+}
+
+.hero-badge {
+    display: inline-block;
+    margin-bottom: 0.9rem;
+    padding: 0.32rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(8, 29, 74, 0.55);
+    color: #fff;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    margin-bottom: 0.55rem;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+    .hero-title .hl {
+        color: var(--bh-yellow);
+    }
+
+.hero-sub {
+    margin-bottom: 1.15rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.92rem;
+}
+
+.hero-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    max-width: 560px;
+    padding: 5px 5px 5px 40px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(5, 20, 60, 0.22);
+}
+
+    .hero-search > i {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #64748b;
+        font-size: 0.95rem;
+    }
+
+    .hero-search input[type="text"] {
+        flex: 1;
+        min-width: 0;
+        padding: 0.5rem 0.4rem;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--bh-text);
+        font-size: 0.9rem;
+    }
+
+    .hero-search input::placeholder {
+        color: #94a3b8;
+    }
+
+.btn-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.58rem 1.05rem;
+    border: 0;
+    border-radius: 8px;
+    background: var(--bh-yellow);
+    color: #0f294a;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+}
+
+    .btn-search:hover {
+        background: #f5c21f;
+    }
+
+.hero-img {
+    position: absolute;
+    right: 34px;
+    bottom: 0;
+    z-index: 1;
+    height: 225px;
+    width: auto;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 10px 18px rgba(5, 20, 60, 0.25));
+}
+
+.hero-strip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    display: flex;
+    height: 5px;
+}
+
+    .hero-strip span:nth-child(1) {
+        flex: 72;
+        background: #1858b8;
+    }
+
+    .hero-strip span:nth-child(2) {
+        flex: 16;
+        background: var(--bh-yellow);
+    }
+
+    .hero-strip span:nth-child(3) {
+        flex: 12;
+        background: var(--bh-red);
+    }
+
+/* ---------- Section headings ---------- */
+.section-title {
+    margin: 0 0 0.85rem;
+    color: var(--bh-navy);
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.divider {
+    margin: 1.75rem 0 1.15rem;
+    border-color: var(--bh-border);
+    opacity: 1;
+}
+
+/* ---------- Quick access cards ---------- */
+.quick-card {
+    display: block;
+    height: 100%;
+    padding: 1.05rem 1.1rem 1.1rem;
+    border: 1px solid #e3ebf6;
+    border-radius: 16px;
+    color: var(--bh-text);
+    text-decoration: none;
+    box-shadow: 0 5px 14px rgba(15, 41, 74, 0.05);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+    .quick-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(15, 41, 74, 0.1);
+        color: var(--bh-text);
+    }
+
+.qc-blue {
+    background: linear-gradient(140deg, #ffffff 0%, #eef5ff 100%);
+}
+
+.qc-orange {
+    background: linear-gradient(140deg, #ffffff 0%, #fff3ea 100%);
+}
+
+.qc-yellow {
+    background: linear-gradient(140deg, #ffffff 0%, #fff9e0 100%);
+}
+
+.qc-purple {
+    background: linear-gradient(140deg, #ffffff 0%, #f5f0ff 100%);
+}
+
+.qc-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+}
+
+.qc-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+    .qc-icon img {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+        display: block;
+    }
+
+.qc-blue .qc-icon {
+    background: #e2eeff;
+    color: #1858b8;
+}
+
+.qc-orange .qc-icon {
+    background: #ffe9dc;
+    color: #e8590c;
+}
+
+.qc-yellow .qc-icon {
+    background: #fff1c2;
+    color: #d99a00;
+}
+
+.qc-purple .qc-icon {
+    background: #ece4ff;
+    color: #6d4bd8;
+}
+
+.qc-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid #e3ebf6;
+    border-radius: 50%;
+    background: #fff;
+    color: #64748b;
+    font-size: 0.75rem;
+    box-shadow: 0 2px 5px rgba(15, 41, 74, 0.06);
+}
+
+.quick-card h3 {
+    margin: 0 0 0.25rem;
+    color: var(--bh-navy);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.quick-card p {
+    margin: 0;
+    color: var(--bh-muted);
+    font-size: 0.76rem;
+}
+
+/* ---------- Recent Byahe ---------- */
+.recent-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.95rem 1.1rem;
+    border: 1px solid #e3ebf6;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--bh-text);
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(15, 41, 74, 0.04);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+    .recent-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(15, 41, 74, 0.1);
+        color: var(--bh-text);
+    }
+
+.recent-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.recent-text {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    min-width: 0;
+    line-height: 1.25;
+}
+
+    .recent-text small {
+        color: var(--bh-muted);
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .recent-text strong {
+        color: var(--bh-navy);
+        font-size: 0.86rem;
+        font-weight: 700;
+    }
+
+.recent-chevron {
+    color: #94a3b8;
+    font-size: 0.8rem;
+}
+
+.recent-empty {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.95rem 1.1rem;
+    border: 1px solid #e3ebf6;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(15, 41, 74, 0.04);
+}
+
+    .recent-empty .recent-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        color: #64748b;
+        font-size: 0.9rem;
+    }
+
+    .recent-empty strong {
+        display: block;
+        color: var(--bh-navy);
+        font-size: 0.82rem;
+        font-weight: 700;
+    }
+
+    .recent-empty small {
+        color: var(--bh-muted);
+        font-size: 0.74rem;
+    }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+    .hero-img {
+        right: 18px;
+        height: 185px;
+    }
+
+    .hero-content {
+        max-width: 58%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.6rem 1.3rem 0;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        padding-bottom: 1rem;
+    }
+
+    .hero-img {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        display: block;
+        height: 150px;
+        margin: 0 0 0.4rem auto;
+    }
+
+    .hero-search i {
+        font-size: 1rem;
+        flex-shrink: 0;
+    }
+}
