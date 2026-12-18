@@ -14,7 +14,7 @@
             <h1 class="hero-title"><span class="hl">Kabyahe,</span> saan ka papunta?</h1>
             <p class="hero-sub">Find your route, check your stop, and know when to get off.</p>
 
-            <form class="hero-search" asp-controller="PlanTrip" asp-action="Index" method="get">
+            <form class="hero-search" asp-controller="Navigation" asp-action="Index" method="get">
                 <i class="bi bi-search" aria-hidden="true"></i>
                 <input type="text" name="destination" placeholder="Search a destination..." aria-label="Search a destination" />
                 <button type="submit" class="btn-search">Search <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
@@ -28,7 +28,7 @@
     <h2 class="section-title">Quick access</h2>
     <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3">
-            <a class="quick-card qc-blue" asp-controller="Decoder" asp-action="Index">
+            <a class="quick-card qc-blue" asp-controller="Signage" asp-action="Index">
                 <div class="qc-top">
                     <span class="qc-icon">
                         <img src="~/images/icons/signboard_decoder_icon.png" alt="" aria-hidden="true" />
@@ -40,7 +40,7 @@
             </a>
         </div>
         <div class="col-6 col-lg-3">
-            <a class="quick-card qc-orange" asp-controller="PlanTrip" asp-action="Index">
+            <a class="quick-card qc-orange" asp-controller="Trip" asp-action="Index">
                 <div class="qc-top">
                     <span class="qc-icon">
                         <img src="~/images/icons/plan_trip_icon.png" alt="" aria-hidden="true" />
@@ -52,7 +52,7 @@
             </a>
         </div>
         <div class="col-6 col-lg-3">
-            <a class="quick-card qc-yellow" asp-controller="Alarm" asp-action="Index">
+            <a class="quick-card qc-yellow" asp-controller="Notification" asp-action="Index">
                 <div class="qc-top">
                     <span class="qc-icon">
                         <img src="~/images/icons/alarm_icon.png" alt="" aria-hidden="true" />
